@@ -1,3 +1,4 @@
+import { ModalProvider } from "@/shared/provider/modal-provider"
 import { MeetingWrapper } from "../../features/meeting/meeting-wrapper"
 import { Container } from "../../shared/components"
 import { Header } from "../../widgets"
@@ -6,6 +7,7 @@ export const MainPage = () => {
     return (
         <div className="flex flex-col bg-gray-100 min-h-screen">
             <Header />
+            <ModalProvider/>
             <Container>
                 <div className="flex flex-col items-center pt-4">
                     <div className="text-center max-w-5xl">

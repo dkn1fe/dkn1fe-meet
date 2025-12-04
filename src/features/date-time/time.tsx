@@ -1,4 +1,4 @@
-import { UseTime } from "../../shared/hooks/useTime"
+import { UseTime } from "../../shared/hooks/use-time"
 
 
 
