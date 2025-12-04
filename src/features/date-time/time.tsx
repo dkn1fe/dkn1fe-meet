@@ -1,0 +1,15 @@
+import { UseTime } from "../../shared/hooks/useTime"
+
+
+
+export const Time = () => {
+
+    const { parseMonthDay, parseRealTime } = UseTime()
+
+    return (
+        <div className="flex items-center gap-3 text-gray-200">
+            <h3 className="text-lg">{parseRealTime()},</h3>
+            <h3 className="text-lg">{parseMonthDay()}</h3>
+        </div>
+    )
+}
