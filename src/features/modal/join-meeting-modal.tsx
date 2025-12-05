@@ -6,14 +6,13 @@ import { Button } from "@/shared/components/button"
 import { useNavigate } from "react-router"
 
 
-
 export const JoinMeetingModal = () => {
     const { modalType, onCloseModal } = useModalStore()
     const [joinCode,setJoinCode] = useState('')
 
     const navigate = useNavigate()
  
-    const navigateInRoom = () => navigate('/pre-room/1') 
+    const navigateInRoom = () => navigate(`/pre-room/${joinCode}`) 
 
     return (
         <ModalLayout isOpen={modalType === 'join'} onClose={onCloseModal}>

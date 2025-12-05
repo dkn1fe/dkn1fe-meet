@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { MediaController } from "../utils/media";
 
 interface Constraints {
@@ -6,13 +6,14 @@ interface Constraints {
     video: boolean,
 }
 
-export const useMedia = () => {
+const { toggleMicrophone, toggleMyVoice } = new MediaController()
 
+export const useMedia = () => {
     const [mediaStreamDevices, setMediaStreamDevices] = useState<MediaStream | null>(null)
 
     const [isPlayMicro, setIsPlayMicro] = useState(!!mediaStreamDevices)
 
-    const audioRef = useRef(new Audio())
+    const audioRef = useRef<HTMLAudioElement>(new Audio())
 
     // useEffect(() => {
     //     if (!audioRef.current || !mediaStreamDevices) return;
@@ -22,21 +23,6 @@ export const useMedia = () => {
     //     audioRef.current.play()
 
     // }, [mediaStreamDevices])
-
-
-    const handleToggleMyVoice = () => {
-        if (!audioRef.current || !mediaStreamDevices) return;
-
-        if (!audioRef.current.srcObject) {
-            audioRef.current.srcObject = mediaStreamDevices;
-            audioRef.current.volume = 0.5
-            audioRef.current.play()
-        } else {
-            audioRef.current.srcObject = null;
-            audioRef.current.pause()
-        }
-    }
-
 
     const getMedia = async (constraints: Constraints) => {
         try {
@@ -50,25 +36,32 @@ export const useMedia = () => {
         }
     }
 
-
-    const handleToggleMicrophone = () => {
-        if (!mediaStreamDevices) return;
-
-        const microphone = mediaStreamDevices.getAudioTracks()[0]
-        microphone.enabled = !microphone.enabled
-
-        setIsPlayMicro(microphone.enabled)
-
-    }
-
     useEffect(() => {
         getMedia({ audio: true, video: false })
     }, [])
 
 
 
+    const handleToggleMicrophone = useCallback(() => {
+        if (!mediaStreamDevices) return;
+
+        toggleMicrophone(mediaStreamDevices)
+
+        const isEnabledMicrophone = mediaStreamDevices.getTracks()[0].enabled
+
+        setIsPlayMicro(isEnabledMicrophone)
+    }, [mediaStreamDevices])
+
+
+    const handleToggleMyVoice = useCallback(() => {
+        if (!audioRef.current || !mediaStreamDevices) return;
+
+        toggleMyVoice(audioRef, mediaStreamDevices)
+
+    }, [audioRef, mediaStreamDevices])
+
+
 
     return { isPlayMicro, audioRef, handleToggleMicrophone, handleToggleMyVoice }
-
 
 }

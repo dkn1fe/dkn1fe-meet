@@ -1,7 +1,6 @@
 
 import { createBrowserRouter } from "react-router"
-import { MainPage, TestPage } from "../"
-import { PreRoomPage } from "../pre-room-page/pre-room-page"
+import { LeavePage, MainPage, TestPage,PreRoomPage,MeetRoomPage } from "../"
 
 const routes = [
     {
@@ -13,8 +12,16 @@ const routes = [
         element:<MainPage/>
     },
     {
+        path:'/leave',
+        element:<LeavePage/>
+    },
+    {
         path:'/pre-room/:id',
         element:<PreRoomPage/>
+    },
+    {
+        path:'meet/:id',
+        element:<MeetRoomPage/>
     }
 ]
 

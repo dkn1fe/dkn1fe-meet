@@ -12,7 +12,7 @@ export const PreRoomPage = () => {
         <div className="flex flex-col gap-3 bg-gray-100 min-h-screen">
             <Header />
             <Container>
-                 <DeviceSettings/>
+                 <DeviceSettings roomCode = {id}/>
             </Container>
         </div>
     )

@@ -1,16 +1,16 @@
+import { memo, useState } from "react"
 import { Button } from "@/shared/components/button"
 import { useMedia } from "@/shared/hooks/use-media"
 import { Mic, MicOff, Video, Ellipsis, X } from "lucide-react"
-import { useState } from "react"
 
 
-export const MicroCameraSettings = () => {
+export const MicroCameraSettings = memo(() => {
     const { isPlayMicro, audioRef, handleToggleMicrophone, handleToggleMyVoice } = useMedia()
 
     const [isOpen, setIsOpen] = useState(false)
 
     return (
-        <div className="flex items-center gap-3 mb-8">
+        <div className="flex items-center gap-3 ">
             <div className="bg-white/20 relative rounded-xl gap-2 p-1 flex items-center">
                 <Button onClick={() => setIsOpen(!isOpen)} className="bg-transition shadow-lg rounded-xl">
                     {isOpen ? <X color='white' /> : <Ellipsis color='white' />}
@@ -34,4 +34,4 @@ export const MicroCameraSettings = () => {
             <audio src={audioRef} />
         </div>
     )
-}
+})

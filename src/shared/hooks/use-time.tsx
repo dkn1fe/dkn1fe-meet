@@ -3,7 +3,7 @@ import { MONTH_ARRAY, WEEK_DAYS } from "../constants"
 import { getZero } from "../utils/utils"
 
 
-export const UseTime = () => {
+export const useTime = () => {
 
     const [time, setTime] = useState(new Date())
 

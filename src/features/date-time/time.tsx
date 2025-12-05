@@ -1,10 +1,10 @@
-import { UseTime } from "../../shared/hooks/use-time"
+import { useTime } from "../../shared/hooks/use-time"
 
 
 
 export const Time = () => {
 
-    const { parseMonthDay, parseRealTime } = UseTime()
+    const { parseMonthDay, parseRealTime } = useTime()
 
     return (
         <div className="flex items-center gap-3 text-gray-200">
